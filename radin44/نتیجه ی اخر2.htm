@@ -1,0 +1,542 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سایت بازی من</title>
+
+    <style>
+
+        /* تنظیمات کلی صفحه */
+        body {
+            background-image: url("radin55.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            direction: rtl;
+            text-align: center;
+            font-family: Tahoma;
+            margin: 0;
+        }
+        
+        /* عنوان اصلی */
+        h1 {
+            color: white;
+            background-color: rgba(0, 40, 100, 0.85);
+            padding: 20px;
+            margin: 0;
+        }
+
+        /* عنوان دوم */
+        h2 {
+            color: white;
+        }
+
+        /* عنوان سوم */
+        h3 {
+            color: #00bfff;
+        }
+
+        /* رنگ پاراگراف ها */
+        p {
+            color: rgb(5, 2, 2);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 15px;
+
+        }
+
+        /* خط جداکننده */
+        hr {
+            border: 1px solid #00bfff;
+        }
+
+        /* کادر جستجو */
+        .search-box {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-right: 180px;
+            margin-left: 200px;
+            padding: 10px;
+            border-color: rgb(15, 196, 241);
+        }
+
+        /* کادر وارد کردن نام بازی */
+        .search-box input {
+            width: 350px;
+            padding: 12px;
+            border: 2px solid #2edddd;
+            border-radius: 10px;
+            font-family: Tahoma;
+        }
+
+        /* افکت کادر جستجو */
+        .search-box input:focus {
+            box-shadow: 0 0 10px #e3e5e6;
+            outline: none;
+        }
+
+        /* دکمه جستجو */
+        .search-box button {
+            background-color: #26d7e7;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: Tahoma;
+        }
+         .search-box input:focus {
+            box-shadow: 0 0 12px #00bfff;
+        }
+
+        /* افکت دکمه */
+        .search-box button:hover {
+            background-color: hsl(0, 0%, 8%);
+        }
+        .game:hover{
+            transform: translateY(-7px);
+            box-shadow: #056df5;
+            border-color: #00ffff;
+           background-color: rgba(5, 130, 255, 0.95);
+        }
+
+        /* کارت بازی */
+        .game {
+            display: grid;
+            grid-template-columns: repeat(2,lfr);
+            align-items: center;
+            gap: 25px;
+            background-color: rgba(50, 100, 160, 0.90);
+            border: 3px solid #00bfff;
+            margin: 20px auto;
+            padding: 25px;
+            width: 800px ;
+            max-width: 900px;
+            border-radius: 20px;
+            box-sizing: border-box;
+            margin-left: 1500px;
+            box-shadow: #00ffff;
+            justify-content: center;
+        
+        }
+        
+        /* عکس بازی */
+        .game img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: #00ffff;
+        }
+
+        /* توضیحات بازی */
+        .description {
+            color: white;
+            text-align: right;
+            flex: 1;
+        }
+
+        /* لینک بازی */
+        .game a {
+            color: rgb(250, 6, 6);
+            text-decoration: none;
+            font-weight: bold;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: medium;
+            text-align: center;
+            border: #00ffff;
+            border-style: none;
+            box-shadow: #00ffff;
+            width: 200px;
+            height: 100px;
+        }
+
+        /* افکت لینک */
+        .game a:hover {
+            color: #00ffff;
+        }
+        .game p{
+            color: rgb(197, 206, 206);
+            font-family: tahoma;
+            font-size: medium;
+            text-align: right;
+        }
+
+        /* بخش نظرات */
+        .comments {
+            background-color: rgba(10, 40, 90, 0.90);
+            border: 3px solid #00bfff;
+            border-radius: 20px;
+            width: 600px;
+            height: 300px;
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* کادر نوشتن نظر */
+        .comments textarea {
+            width: 450px;
+            height: 100px;
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid #00bfff;
+            font-family: Tahoma;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+
+        /* دکمه ارسال نظر */
+        .comments button {
+            background-color: #087f8c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 15px;
+            margin-right: 240px;
+            cursor: pointer;
+            font-family: Tahoma;
+            display: flex;
+            
+        }
+
+        /* افکت دکمه ارسال */
+        .comments button:hover {
+            background-color: #00bfff;
+        }
+
+        /* ظاهر نظرهای ارسال شده */
+        .comment-item {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 10px;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        /* بخش پایانی سایت */
+        footer {
+            background-color: rgba(10, 30, 70, 0.90);
+            color: rgb(241, 236, 236);
+            padding: 10px;
+            margin-top: 20px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: medium;
+            gap: 15px;
+            width: 600px;
+            height: 95px;
+            max-width: 2000px;
+            text-align: center;
+            border: azure;
+            border-radius: 15px;
+            border-style: none;
+            box-shadow: rgba(10, 30, 70, 0.90);
+            margin-right: 650px;
+        }
+
+        /* رنگ متن پایین سایت */
+        footer p {
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: medium;
+
+        }
+
+
+
+        /* تنظیم سایت برای گوشی */
+        @media (max-width: 600px) {
+
+            .game {
+                width: 92%;
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 65%;
+            }
+
+            .comments {
+                width: 92%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- عنوان خوش آمدگویی -->
+
+    <h2>به سایت من خوش آمدید</h2>
+
+    <!-- معرفی سایت -->
+    <h3>به دنیای بازی های جذاب خوش آمدید</h3>
+
+    <h2>در این سایت می توانید به بازی های جذاب سر بزنید.</h2>
+    </section>
+    <hr>
+
+    <!-- عنوان اصلی -->
+    <h1>به بازی های من خوش آمدید</h1>
+
+    <!-- قسمت جستجو -->
+    <div class="search-box">
+
+        <input type="text" id="search"
+        placeholder="نام بازی مورد نظر را بنویسید...">
+
+        <button type="button" onclick="searchGame()">
+            جستجو
+        </button>
+
+    </div>
+    <section id="#game">
+
+    <!-- بازی فوتبال -->
+    <div class="game">
+        <img src="download (2).jpg" alt="بازی فوتبال"> 
+        <div class="description">
+            <h2>بازی فوتبال</h2>
+            <p><b><i><u>یک بازی سرگرم کننده</u></i></b></p>
+            <hr>
+            <p><i>بازی EA SPORTS FC 26
+بازی EA SPORTS FC 26 جدیدترین نسخه از مجموعه بازی‌های فوتبال شرکت الکترونیک آرتس (EA Sports) است.
+- <br>سال انتشار: ۲۰۲۵
+- <br> تاریخ انتشار: ۲۶ سپتامبر ۲۰۲۵
+- <br> سازنده و ناشر: شرکت EA Sports
+- <br> سبک بازی: ورزشی و شبیه‌ساز فوتبال
+- پلتفرم‌ها: کامپیوتر، پلی‌استیشن، ایکس‌باکس و نینتندو سوئیچ
+- ویژگی‌ها: گرافیک بهتر، دریبل روان‌تر، هوش مصنوعی پیشرفته‌تر و حالت‌های مختلف بازی
+- تعداد بازیکنان: بیش از ۲۰ هزار بازیکن
+
+Official Site+2
+متن کوتاه برای سایت:
+
+EA SPORTS FC 26 یک بازی فوتبال جذاب با گرافیک واقع‌گرایانه، تیم‌های متنوع و بازیکنان معروف است که در سال ۲۰۲۵ منتشر شد. این بازی با گیم‌پلی پیشرفته و حالت‌های مختلف، تجربه‌ای هیجان‌انگیز از فوتبال را ارائه می‌دهد.</i></p>
+            <a href="c:\Users\RADIN\Desktop\radin44\download (2).jpg">
+
+            </a>
+            <a href="https://vgdl.ir/football-league-android/">
+                برای دانلود روی لینک بزنید
+            </a>
+        </div>
+    </div>
+
+    <!-- بازی ماینکرفت -->
+    <div class="game">
+        <img src="download.jpg" alt="بازی ماینکرفت">
+
+        <div class="description">
+            <h2>بازی ماینکرفت</h2>
+            <p><b><i><u>یک بازی سرگرم کننده</u></i></b></p>
+            <hr>
+            <p><i>سال انتشار رسمی: ۲۰۱۱ 
+
+<br>تاریخ انتشار: ۱۸ نوامبر ۲۰۱۱
+
+<br>سازنده: شرکت Mojang Studios
+
+<br>ناشر: Mojang Studios و Microsoft
+
+<br>سبک بازی: ماجراجویی، بقا و جهان‌باز
+
+پلتفرم‌ها: کامپیوتر، موبایل، پلی‌استیشن و ایکس‌باکس
+ویژگی‌ها: ساخت‌وساز، استخراج معدن، مبارزه با موجودات و بازی چندنفره
+حالت‌های بازی: Survival، Creative و Adventure  Minecraft یک بازی جهان‌باز و خلاقانه است که در سال ۲۰۱۱ منتشر شد. بازیکنان در این بازی می‌توانند خانه و شهر بسازند، منابع جمع‌آوری کنند و در دنیایی بزرگ به ماجراجویی بپردازند. این بازی آزادی عمل زیادی به بازیکنان می‌دهد.</i></p>
+            <a href="https://www.minecraft.net/">
+                برای دانلود روی لینک بزنید
+            </a>
+        </div>
+    </div>
+
+    <!-- بازی ماشینی -->
+    <div class="game">
+        <img src="download (1).jpg" alt="بازی ماشینی">
+
+        <div class="description">
+            <h2>بازی ماشینی</h2>
+            <p><b><i><u>یک بازی سرگرم کننده</u></i></b></p>
+            <hr>
+            <p><i>سال انتشار: ۲۰۱۴
+<br>تاریخ انتشار: ۱۹ دسامبر ۲۰۱۴
+
+<br>سازنده: Kunos Simulazioni
+
+<br>ناشر: 505 Games
+
+<br>سبک بازی: مسابقه‌ای و شبیه‌ساز رانندگی
+
+پلتفرم‌ها: کامپیوتر، پلی‌استیشن ۴ و ایکس‌باکس وان
+ویژگی‌ها: رانندگی واقع‌گرایانه، خودروهای متنوع، پیست‌های معروف و مسابقات چندنفره
+امکانات: شخصی‌سازی خودرو و پشتیبانی از فرمان رانندگی و واقعیت مجازی در نسخه‌های سازگار
+Assetto Corsa یک بازی مسابقه‌ای حرفه‌ای است که در سال ۲۰۱۴ منتشر شد. این بازی با گرافیک جذاب، فیزیک رانندگی واقع‌گرایانه و خودروهای متنوع، تجربه‌ای هیجان‌انگیز از رانندگی و مسابقه را فراهم می‌کند</i></p>
+
+            <a href="https://www.ea.com/games/need-for-speed">
+                برای دانلود روی لینک بزنید
+            </a>
+        </div>
+    </div>
+
+    <!-- بازی وارزون -->
+    <div class="game">
+        <img src="images.jpg" alt="بازی وارزون">
+
+        <div class="description">
+            <h2>وارزون</h2>
+            <p><b><i><u>یک بازی سرگرم کننده</u></i></b></p>
+            <hr>
+            <p><i>سال انتشار نسخه اول: ۲۰۲۰
+
+               <br> تاریخ انتشار: ۱۰ مارس ۲۰۲۰
+
+               <br> سازندگان: Infinity Ward و Raven Software
+
+               <br> ناشر: Activision
+
+               <br> سبک بازی: اکشن و بتل رویال
+پلتفرم‌ها: کامپیوتر، پلی‌استیشن و ایکس‌باکس
+ویژگی‌ها: نقشه‌های بزرگ، گرافیک واقع‌گرایانه، بازی گروهی و حالت چندنفره
+قیمت: رایگان (دارای خریدهای درون‌برنامه‌ای) Call of Duty: Warzone یک بازی آنلاین و هیجان‌انگیز است که در سال ۲۰۲۰ منتشر شد. این بازی با نقشه‌های گسترده، گرافیک جذاب و حالت‌های چندنفره، تجربه‌ای متفاوت از دنیای بازی‌های رقابتی ارائه می‌دهد.</i></p>
+
+            <a href="https://www.callofduty.com/warzone">
+               برای دانلود روی لینک بزنید
+            </a>
+        </div>
+    </div>
+
+    <!-- بازی کامیونی -->
+    <div class="game">
+        <img src="American-Truck-Simulator.jpg" alt="بازی کامیونی">
+
+        <div class="description">
+            <h2>بازی کامیونی</h2>
+            <p><b><i><u>یک بازی سرگرم کننده</u></i></b></p>
+            <hr>
+            <p><i>سال انتشار: ۲۰۱۶
+ <br> تاریخ انتشار: ۲ فوریه ۲۰۱۶
+ <br>سازنده: SCS Software
+ <br>ناشر: SCS Software
+ <br>سبک بازی: شبیه‌ساز رانندگی و کامیون‌داری
+ <br>پلتفرم: کامپیوتر (Windows، Linux و macOS)
+ویژگی‌ها: کامیون‌های متنوع، جاده‌های طولانی، شهرهای آمریکایی و رانندگی واقع‌گرایانه
+امکانات: خرید کامیون، مدیریت شرکت حمل‌ونقل و شخصی‌سازی خودرو American Truck Simulator یک بازی شبیه‌ساز رانندگی است که در سال ۲۰۱۶ منتشر شد. در این بازی می‌توانید با کامیون‌های قدرتمند آمریکایی در جاده‌های زیبا رانندگی کنید، بار جابه‌جا کنید و شرکت حمل‌ونقل خود را گسترش دهید</i></p>
+
+            <a href="https://www.yasdl.com/">
+                برای دانلود روی لینک بزنید
+            </a>
+        </div>
+    </div>
+    </section>
+    <section id="#comments">
+    <!-- پیام در صورت پیدا نشدن بازی -->
+    <p id="no-result" style="display:none;">
+        بازی مورد نظر پیدا نشد!
+    </p>
+
+    <!-- بخش نظرات و پیشنهادات -->
+    <div class="comments">
+
+        <h2>نظرات و پیشنهادات</h2>
+
+        <h3>نظر شما درباره سایت ما چیست؟</h3>
+
+        <!-- کادر نوشتن نظر -->
+        <textarea id="comment" placeholder="نظر یا پیشنهاد خود را بنویسید..."></textarea>
+
+        <!-- دکمه ارسال -->
+        <button onclick="sendComment()">ارسال نظر</button>
+
+        <!-- نمایش نظرات -->
+        <div id="comments-list"></div>
+
+    </div>
+
+    <!-- کد جاوااسکریپت -->
+    <script>
+
+        // تابع جستجوی بازی
+        function searchGame() {
+
+            // دریافت متن کادر جستجو
+            let input = document.getElementById("search").value.trim();
+
+            // پیدا کردن کارت های بازی
+            let games = document.querySelectorAll(".game");
+
+            // بررسی پیدا شدن بازی
+            let found = false;
+
+            // بررسی کارت ها
+            games.forEach(function(game) {
+
+                if (input === "") {
+                    game.style.display = "flex";
+                    found = true;
+                }
+
+                else if (game.innerText.includes(input)) {
+                    game.style.display = "flex";
+                    found = true;
+                }
+
+                else {
+                    game.style.display = "none";
+                }
+
+            });
+
+            // نمایش پیام در صورت پیدا نشدن
+            document.getElementById("no-result").style.display =
+                found ? "none" : "block";
+        }
+
+        // تابع ارسال نظر
+        function sendComment() {
+
+            // دریافت متن نظر
+            let text = document.getElementById("comment").value.trim();
+
+            // بررسی خالی نبودن نظر
+            if (text === "") {
+                alert("لطفاً نظر خود را بنویسید!");
+                return;
+            }
+
+            // ساخت کادر جدید برای نظر
+            let newComment = document.createElement("div");
+
+            // اضافه کردن کلاس به کادر
+            newComment.className = "comment-item";
+
+            // قرار دادن متن نظر
+            newComment.textContent = text;
+
+            // اضافه کردن نظر به لیست
+            document.getElementById("comments-list").appendChild(newComment);
+
+            // خالی کردن کادر نوشتن
+            document.getElementById("comment").value = "";
+        }
+
+    </script>
+    </section>
+
+    <!-- پایین سایت -->
+    <footer>
+
+        <p><i>امیدوارم از بازی راضی بوده باشین، ممنون که ما را انتخاب کردین</i></p>
+
+        <p><i>طراحی سایت توسط رادین</i></p>
+
+    </footer>
+
+</body>
+</html>
